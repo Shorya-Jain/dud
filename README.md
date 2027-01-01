@@ -13,7 +13,7 @@ It has the quick test, the full test with DCGM, performance tests and a load tes
 - dud did full tests on real GPUs on Vast.ai, with DCGM: an A100 SXM4 40GB (31 Oct 2026) and an H100 SXM5 80GB (1 Jan 2027). Both verdicts were KEEP. The fixes from these runs are in the code. The runs themselves are not in git.
 - The registry challenge has not run on a real GPU yet. Its time limits are not final.
 - The registry is online at https://dud-registry.shoryajain99.workers.dev on the Cloudflare Workers free plan. GitHub sign-in works (`dud login`).
-- dud is not on PyPI yet. Build the wheel from this repository (see "Run a test").
+- dud is on PyPI as `dud-gpu`. Install it with `pip install dud-gpu`.
 
 **Skip the test when someone already did it.**
 `dud quick` takes approximately 1 minute.
@@ -29,7 +29,7 @@ It shows the KEEP and KILL outcomes, the steps, an example card record, and a to
 - Address: https://dud.shoryajain99.workers.dev
 - To see it on your computer, open `site/index.html` in a browser.
 - To update the website, do `docs/DEPLOY.md`, step 11.
-- The links on the page go to the GitHub repository. Until the repository is public, they show "404" to other people.
+- The links on the page go to the GitHub repository: https://github.com/Shorya-Jain/dud
 
 ## Commands
 
@@ -49,14 +49,12 @@ Flags: `--provider <name>`, `--gpus 0,1`, `--out-dir <folder>`.
 
 ## Run a test
 
-1. On your computer, make the wheel file: `python3 -m pip wheel --no-deps -w dist .`
-2. Copy `dist/dud_gpu-0.2.0-py3-none-any.whl` to the node.
-3. On the node, install dud: `pip install dud_gpu-0.2.0-py3-none-any.whl`
-4. Sign in: `dud login`
-5. Run the full test: `dud full --provider <name of the provider>`
-6. Read the report in `dud-results/<folder>/report.md`.
+1. On the node, install dud: `pip install dud-gpu`
+2. Sign in: `dud login`
+3. Run the full test: `dud full --provider <name of the provider>`
+4. Read the report in `dud-results/<folder>/report.md`.
 
-To replace an earlier copy of the same version, add `--force-reinstall --no-deps` to the install command in step 3.
+To get a newer version, use `pip install --upgrade dud-gpu`.
 
 The full test needs PyTorch with CUDA.
 If PyTorch is not installed, dud asks before it installs it.
@@ -122,3 +120,10 @@ node server/dev.ts                  # local registry for tests by hand
 
 After a change to `specs.yaml` or `grading.yaml`, run `.venv/bin/python scripts/build_specs.py`.
 After a change to the fixtures or the schema, run `.venv/bin/python scripts/make_server_fixtures.py`.
+
+To publish a new version on PyPI:
+
+1. Change `version` in `pyproject.toml`. PyPI does not accept the same version two times.
+2. Make the files: `rm -rf dist && .venv/bin/python -m build`
+3. Check them: `.venv/bin/python -m twine check dist/*`
+4. Upload them: `.venv/bin/python -m twine upload dist/*` (user name `__token__`, password: a PyPI API token).

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,10 +8,25 @@ version = "0.2.0"
 description = "Check the health of a rented NVIDIA data center GPU."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Shorya Jain" }]
+keywords = ["gpu", "nvidia", "health", "dcgm", "nvml", "cloud"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+    "Topic :: System :: Hardware",
+    "Topic :: System :: Monitoring",
+]
 dependencies = [
     "nvidia-ml-py>=12.535",
 ]
+
+[project.urls]
+Homepage = "https://dud.shoryajain99.workers.dev"
+Source = "https://github.com/Shorya-Jain/dud"
+Issues = "https://github.com/Shorya-Jain/dud/issues"
 
 [project.optional-dependencies]
 dev = [
