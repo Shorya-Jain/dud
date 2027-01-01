@@ -4,14 +4,14 @@ dud checks the health of a rented NVIDIA data center GPU.
 It reads the identity and the history of each GPU on a node, and writes a result file and a report.
 A full test also goes into a shared registry, card by card, like a vehicle history report for GPUs.
 
-This is version 0.2.1.
+This is version 0.2.2.
 It has the quick test, the full test with DCGM, performance tests and a load test, verdicts, login and the registry.
 
 ## Status
 
 - All tests pass in mock mode and against the local dev registry.
-- dud did full tests on real GPUs on Vast.ai, with DCGM: an A100 SXM4 40GB (31 Oct 2026) and an H100 SXM5 80GB (1 Jan 2027). Both verdicts were KEEP. The fixes from these runs are in the code. The runs themselves are not in git.
-- The registry challenge has not run on a real GPU yet. Its time limits are not final.
+- dud did full tests on real GPUs on Vast.ai, with DCGM: an A100 SXM4 40GB (31 Oct 2026) and two H100 SXM5 80GB (1 and 2 Jan 2027). All verdicts were KEEP. The fixes from these runs are in the code. The runs themselves are not in git.
+- The registry accepted its first verified full test (H100 SXM5 80GB, 2 Jan 2027). The registry challenge took 28.1 s, and the limit is 210 s. The time limits come from H100 runs only, so they are not final.
 - The registry is online at https://dud-registry.shoryajain99.workers.dev on the Cloudflare Workers free plan. GitHub sign-in works (`dud login`).
 - dud is on PyPI as `dud-gpu`. Install it with `pip install dud-gpu`.
 

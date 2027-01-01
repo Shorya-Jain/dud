@@ -174,7 +174,7 @@ After a change to `site/index.html`, do item 2 again.
 
 **Warning:** Do not use `wrangler pages` commands in the `server/` folder. wrangler 4.156 sends them to Workers, and they use `server/wrangler.toml`, which is the registry.
 
-The links on the website go to the GitHub repository. Make the repository public before you share the website. Before that, the links show "404" to other people.
+The links on the website go to the GitHub repository, which is public.
 
 ## Change a setting
 
