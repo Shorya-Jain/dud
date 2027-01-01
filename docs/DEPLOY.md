@@ -25,7 +25,7 @@ The dev server runs the real registry code on your Mac. It needs no Cloudflare a
 2. Start the dev server: `node server/dev.ts`
 3. Copy the token that it shows in the line `Token for the account "dev"`.
 4. Open a second terminal and go to the project: `cd ~/Documents/dud`
-5. Set the registry address: `export DUD_API_URL=http://localhost:8787`
+5. Set the registry address: `export DUD_API_URL=http://127.0.0.1:8787`
 6. Set the token. Replace `<token>` with the token from step 3: `export DUD_TOKEN=<token>`
 7. Run a mock full test: `DUD_MOCK=1 PYTHONPATH=src .venv/bin/python -m dud full`
 8. Make sure that the last line says "You have registry access until".

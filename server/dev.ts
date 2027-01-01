@@ -7,7 +7,7 @@
 //   node server/dev.ts --real     (production challenge and checks: for a real GPU, no mock results)
 //
 // Then in another terminal:
-//   export DUD_API_URL=http://localhost:8787 DUD_TOKEN=<token that this program prints>
+//   export DUD_API_URL=http://127.0.0.1:8787 DUD_TOKEN=<token that this program prints>
 //   DUD_MOCK=1 dud full
 
 import { createServer } from "node:http";
@@ -51,9 +51,9 @@ const server = createServer(async (req, res) => {
   res.end(Buffer.from(await response.arrayBuffer()));
 });
 
-server.listen(port, async () => {
+server.listen(port, "127.0.0.1", async () => {
   const token = await devToken("dev", 1);
-  console.log(`dud dev registry: http://localhost:${port}${real ? " (real mode: production challenge and checks)" : ""}`);
+  console.log(`dud dev registry: http://127.0.0.1:${port}${real ? " (real mode: production challenge and checks)" : ""}`);
   console.log(`Token for the account "dev": ${token}`);
   console.log(`Admin token: ${env.ADMIN_TOKEN}`);
   console.log("The database is in memory. It is empty after each start.");
