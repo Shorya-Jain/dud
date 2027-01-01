@@ -5,7 +5,7 @@ import { day, iso, type Clock, type Config, type Env } from "./env.ts";
 import { ApiError, json, readJson } from "./http.ts";
 
 export type GithubUser = { id: number; login: string; created_at: string | null };
-export type GithubVerifier = (env: Env, githubToken: string) => Promise<GithubUser | null>;
+export type GithubVerifier = (env: Env, githubToken: string, fetcher?: typeof fetch) => Promise<GithubUser | null>;
 
 export type Ctx = {
   env: Env;
@@ -32,19 +32,45 @@ const GH_HEADERS = { "user-agent": "dud-registry", accept: "application/vnd.gith
 
 // Production verifier. It checks that the GitHub token belongs to the dud OAuth app,
 // reads the user, then revokes the GitHub token (dud does not keep it).
-export const githubVerifier: GithubVerifier = async (env, token) => {
+// It returns null when GitHub rejects the token, and throws when the cause is on the
+// registry (missing settings) or on GitHub (not available), so the user gets the correct message.
+// The logs (npx wrangler tail) show GitHub's status codes, never the secret or the token.
+export const githubVerifier: GithubVerifier = async (env, token, fetcher: typeof fetch = fetch) => {
+  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+    console.error("login: GITHUB_CLIENT_ID or GITHUB_CLIENT_SECRET is empty. See docs/DEPLOY.md, step 7.");
+    throw new ApiError(503, "login_setup");
+  }
   const basic = "Basic " + btoa(`${env.GITHUB_CLIENT_ID}:${env.GITHUB_CLIENT_SECRET}`);
   const appUrl = `https://api.github.com/applications/${env.GITHUB_CLIENT_ID}/token`;
-  const check = await fetch(appUrl, {
+  const call = async (url: string, init: RequestInit) => {
+    try {
+      return await fetcher(url, init);
+    } catch {
+      console.error("login: no connection to GitHub");
+      throw new ApiError(503, "github_unavailable");
+    }
+  };
+  const check = await call(appUrl, {
     method: "POST",
     headers: { ...GH_HEADERS, authorization: basic, "content-type": "application/json" },
     body: JSON.stringify({ access_token: token }),
   });
-  if (check.status !== 200) return null;
-  const user = await fetch("https://api.github.com/user", { headers: { ...GH_HEADERS, authorization: `Bearer ${token}` } });
-  if (user.status !== 200) return null;
+  if (check.status !== 200) {
+    console.error(`login: GitHub token check gave status ${check.status}`);
+    // 401: GitHub rejected the app credentials (client ID or secret).
+    if (check.status === 401) throw new ApiError(503, "login_setup");
+    if (check.status === 403 || check.status === 429 || check.status >= 500) throw new ApiError(503, "github_unavailable");
+    // 404: the token is not valid for this app. A wrong client secret can also give 404.
+    return null;
+  }
+  const user = await call("https://api.github.com/user", { headers: { ...GH_HEADERS, authorization: `Bearer ${token}` } });
+  if (user.status !== 200) {
+    console.error(`login: GitHub user read gave status ${user.status}`);
+    if (user.status === 403 || user.status === 429 || user.status >= 500) throw new ApiError(503, "github_unavailable");
+    return null;
+  }
   const u: any = await user.json();
-  await fetch(appUrl, {
+  await fetcher(appUrl, {
     method: "DELETE",
     headers: { ...GH_HEADERS, authorization: basic, "content-type": "application/json" },
     body: JSON.stringify({ access_token: token }),

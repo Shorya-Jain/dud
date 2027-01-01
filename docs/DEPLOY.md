@@ -115,12 +115,15 @@ Do not put these values in any file in the project.
    - Name the first value `CARD_ID_PEPPER`.
    - Name the second value `ADMIN_TOKEN`.
 
-2. Set the GitHub secret: `npx wrangler secret put GITHUB_CLIENT_SECRET`
-3. Paste the client secret from step 2, then push Enter.
-4. Set the pepper: `npx wrangler secret put CARD_ID_PEPPER`
-5. Paste the first random value, then push Enter.
-6. Set the admin token: `npx wrangler secret put ADMIN_TOKEN`
-7. Paste the second random value, then push Enter.
+Do not paste a secret at the wrangler prompt. The prompt does not show what you type, and a paste can fail without a message. Then wrangler saves an empty value. Instead, copy the value, then send it from the clipboard (macOS):
+
+2. Copy the client secret from step 2. Then run: `pbpaste | tr -d '\n' | npx wrangler secret put GITHUB_CLIENT_SECRET`
+3. Copy the first random value. Then run: `pbpaste | tr -d '\n' | npx wrangler secret put CARD_ID_PEPPER`
+4. Copy the second random value. Then run: `pbpaste | tr -d '\n' | npx wrangler secret put ADMIN_TOKEN`
+5. Make sure that each command shows "Success! Uploaded secret".
+6. Copy other text, so that the secrets are no longer on the clipboard.
+
+`npx wrangler secret list` shows only the names of the secrets, not the values. It does not show an empty secret. To check the GitHub secret, run `dud login` (step 9). If the secret is empty or wrong, dud says that the registry cannot check GitHub sign-ins, or that it could not confirm your sign-in. To see the cause, run `npx wrangler tail` during a `dud login`. The log shows GitHub's status codes, not the secret.
 
 **Warning:** Never change `CARD_ID_PEPPER` after the first submission. The registry stores each card ID as a hash with the pepper. A new pepper breaks the link between old and new readings of each card. Do not lose it.
 
