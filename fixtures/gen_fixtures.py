@@ -51,13 +51,13 @@ def remap_xml(remap, histogram: bool) -> str:
     if histogram:
         mx, hi, pa, lo, no = remap["hist"]
         hist = (
-            "\t\t\t<remapped_row_histogram>\n"
-            f"\t\t\t\t<row_remap_histogram_max>{mx} bank(s)</row_remap_histogram_max>\n"
-            f"\t\t\t\t<row_remap_histogram_high>{hi} bank(s)</row_remap_histogram_high>\n"
-            f"\t\t\t\t<row_remap_histogram_partial>{pa} bank(s)</row_remap_histogram_partial>\n"
-            f"\t\t\t\t<row_remap_histogram_low>{lo} bank(s)</row_remap_histogram_low>\n"
-            f"\t\t\t\t<row_remap_histogram_none>{no} bank(s)</row_remap_histogram_none>\n"
-            "\t\t\t</remapped_row_histogram>\n"
+            "\t\t\t<row_remapper_histogram>\n"
+            f"\t\t\t\t<row_remapper_histogram_max>{mx} bank(s)</row_remapper_histogram_max>\n"
+            f"\t\t\t\t<row_remapper_histogram_high>{hi} bank(s)</row_remapper_histogram_high>\n"
+            f"\t\t\t\t<row_remapper_histogram_partial>{pa} bank(s)</row_remapper_histogram_partial>\n"
+            f"\t\t\t\t<row_remapper_histogram_low>{lo} bank(s)</row_remapper_histogram_low>\n"
+            f"\t\t\t\t<row_remapper_histogram_none>{no} bank(s)</row_remapper_histogram_none>\n"
+            "\t\t\t</row_remapper_histogram>\n"
         )
     return (
         "\t\t<remapped_rows>\n"

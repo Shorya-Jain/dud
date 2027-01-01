@@ -138,13 +138,13 @@
 			<remapped_row_unc>1</remapped_row_unc>
 			<remapped_row_pending>Yes</remapped_row_pending>
 			<remapped_row_failure>No</remapped_row_failure>
-			<remapped_row_histogram>
-				<row_remap_histogram_max>2556 bank(s)</row_remap_histogram_max>
-				<row_remap_histogram_high>4 bank(s)</row_remap_histogram_high>
-				<row_remap_histogram_partial>0 bank(s)</row_remap_histogram_partial>
-				<row_remap_histogram_low>0 bank(s)</row_remap_histogram_low>
-				<row_remap_histogram_none>0 bank(s)</row_remap_histogram_none>
-			</remapped_row_histogram>
+			<row_remapper_histogram>
+				<row_remapper_histogram_max>2556 bank(s)</row_remapper_histogram_max>
+				<row_remapper_histogram_high>4 bank(s)</row_remapper_histogram_high>
+				<row_remapper_histogram_partial>0 bank(s)</row_remapper_histogram_partial>
+				<row_remapper_histogram_low>0 bank(s)</row_remapper_histogram_low>
+				<row_remapper_histogram_none>0 bank(s)</row_remapper_histogram_none>
+			</row_remapper_histogram>
 		</remapped_rows>
 		<temperature>
 			<gpu_temp>31 C</gpu_temp>

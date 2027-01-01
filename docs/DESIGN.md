@@ -211,13 +211,17 @@ Any reject: the submission is `rejected`. Else any flag: `flagged` (stored, no a
 
 ## Values to check against real output
 
-These come from the known format, not from a real GPU. Check them when real fixtures arrive.
+Checked on real nodes (A100 SXM4 40GB, 31 Oct 2026; H100 SXM5 80GB HBM3, 1 Jan 2027, both on Vast.ai):
 
-- Product names in `gpumodels.py` (and `server/src/models.ts`), mainly H200 and H100 NVL.
-- XML element names for bank availability (`remapped_row_histogram/row_remap_histogram_*`).
-- The number of banks in the fixtures (2560 for H100, 640 for A100). These are placeholders.
-- NVML memory total versus nvidia-smi `fb_memory_usage/total`.
-- All values with `verify: true` in `specs.yaml`.
-- The challenge time limits (`min_efficiency`).
-- The grading limits in `grading.yaml`, mainly sustained BF16 and memory bandwidth.
-- The DCGM JSON format on real nodes (the parser accepts several formats).
+- XML element names for bank availability: real drivers (595, 615) use `row_remapper_histogram/row_remapper_histogram_*`. The client and the registry read both that name and the old name.
+- The number of banks: 2560 for H100 SXM5 80GB and 640 for A100 SXM4 40GB.
+- NVML memory total and nvidia-smi `fb_memory_usage/total` are the same value.
+- The product name `NVIDIA H100 80GB HBM3` gives the model key `H100-SXM5-80GB`.
+- The DCGM JSON format (DCGM 4, installed by `--install-dcgm`).
+- The grading limits pass a healthy H100: sustained BF16 68 % (limit 55 %), memory bandwidth 90 % (limit 70 %).
+
+Not checked yet:
+
+- Product names in `gpumodels.py` (and `server/src/models.ts`) for H200 and H100 NVL.
+- The other values with `verify: true` in `specs.yaml`.
+- The challenge time limits (`min_efficiency`). The challenge has not run on a real GPU.

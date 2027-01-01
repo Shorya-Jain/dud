@@ -10,9 +10,9 @@ It has the quick test, the full test with DCGM, performance tests and a load tes
 ## Status
 
 - All tests pass in mock mode and against the local dev registry.
-- dud did a full test on a real GPU: an A100 SXM4 40GB on Vast.ai, with DCGM. The verdict was KEEP. The fixes from that run are in the code. The run itself is not in git.
+- dud did full tests on real GPUs on Vast.ai, with DCGM: an A100 SXM4 40GB (31 Oct 2026) and an H100 SXM5 80GB (1 Jan 2027). Both verdicts were KEEP. The fixes from these runs are in the code. The runs themselves are not in git.
 - The registry challenge has not run on a real GPU yet. Its time limits are not final.
-- The registry is online at https://dud-registry.shoryajain99.workers.dev on the Cloudflare Workers free plan. GitHub sign-in is not set up yet, so `dud login` does not work yet. Until it does, use `--no-submit` with `dud full`, and `--offline` with `dud quick`.
+- The registry is online at https://dud-registry.shoryajain99.workers.dev on the Cloudflare Workers free plan. GitHub sign-in works (`dud login`).
 - dud is not on PyPI yet. Build the wheel from this repository (see "Run a test").
 
 **Skip the test when someone already did it.**

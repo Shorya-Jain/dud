@@ -191,6 +191,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
+    # Show each line at once, also through a pipe or a log file (tee, nohup).
+    # Without this, `dud login` can hide the GitHub code until it ends.
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except (AttributeError, ValueError):
+        pass
     parser = build_parser()
     args = parser.parse_args(argv)
     if not args.command:

@@ -45,7 +45,7 @@ challenge:
 models:
   H100-SXM5-80GB:
     name: NVIDIA H100 SXM5 80GB
-    memory_mib: {min: 79000, max: 81920, source: *smi, verify: true}
+    memory_mib: {min: 79000, max: 81920, source: *smi}
     power_default_w: {min: 690, max: 700, source: *h100}
     fp16_dense_tflops: {value: 989.4, source: *h100}
     bf16_dense_tflops: {value: 989.4, source: *h100}

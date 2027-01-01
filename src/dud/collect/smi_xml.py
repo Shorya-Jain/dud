@@ -258,7 +258,9 @@ def _gpu(g) -> dict:
             "pending": f_bool(g, f"{remap}/remapped_row_pending"),
             "failed": f_bool(g, f"{remap}/remapped_row_failure"),
             "bank_availability": {
-                k: f_num(g, f"{remap}/remapped_row_histogram/row_remap_histogram_{k}", "bank(s)")
+                # Real drivers (A100, H100; driver 595 and 615) use row_remapper_histogram.
+                k: f_num(g, _first(g, f"{remap}/row_remapper_histogram/row_remapper_histogram_{k}",
+                                   f"{remap}/remapped_row_histogram/row_remap_histogram_{k}"), "bank(s)")
                 for k in _HIST_KEYS
             },
         },

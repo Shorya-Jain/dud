@@ -17,8 +17,7 @@
    "memory_mib": {
     "min": 79000,
     "max": 81920,
-    "source": "Value as nvidia-smi reports it (MiB). Datasheets give GB.",
-    "verify": true
+    "source": "Value as nvidia-smi reports it (MiB). Datasheets give GB."
    },
    "power_default_w": {
     "min": 690,

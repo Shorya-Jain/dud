@@ -143,7 +143,10 @@ export function parseSmi(text: string): SmiDoc {
       "history.retired_pages.uncorrectable": num(g, "retired_pages/double_bit_retirement/retired_count"),
     };
     for (const k of ["max", "high", "partial", "low", "none"])
-      values[`history.row_remap.bank_availability.${k}`] = num(g, `${remap}/remapped_row_histogram/row_remap_histogram_${k}`, "bank(s)");
+      // Real drivers (A100, H100; driver 595 and 615) use row_remapper_histogram.
+      values[`history.row_remap.bank_availability.${k}`] = num(g, first(g,
+        `${remap}/row_remapper_histogram/row_remapper_histogram_${k}`,
+        `${remap}/remapped_row_histogram/row_remap_histogram_${k}`), "bank(s)");
     return {
       bus_id: normBus(g.attrs.id ?? raw(g, "pci/pci_bus_id") ?? ""),
       uuid_sha256: cardHash(uuidRaw),
