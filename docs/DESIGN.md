@@ -229,4 +229,4 @@ Not checked yet:
 
 - Product names in `gpumodels.py` (and `server/src/models.ts`) for H200 and H100 NVL.
 - The other values with `verify: true` in `specs.yaml`.
-- The challenge time limits (`min_efficiency`, `assumed_efficiency`). The first real run failed (too slow). The values now come from that run, but no challenge has passed on a real GPU yet.
+- The challenge time limits (`min_efficiency`, `assumed_efficiency`). Second real run (H100 SXM, dud 0.2.1, 2 Jan 2027): 8.8 million products in 28.1 s (limit 210 s). The registry accepted the submission. One run on one model is not a calibration. Measure A100 and other models before the limits get narrower.
