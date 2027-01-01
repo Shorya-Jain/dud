@@ -6,9 +6,11 @@ dist/
 dud-results/
 .pytest_cache/
 server/node_modules/
-server/.wrangler/
+.wrangler/
 .DS_Store
 *.tgz
 # Fixtures from real nodes stay on the owner's computer.
 fixtures/*_real/
 server/test/fixtures/*_real.json
+# Output from real nodes (folders made during GPU tests).
+/dud-*/
