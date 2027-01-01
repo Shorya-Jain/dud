@@ -2,9 +2,9 @@
  "schema_version": 1,
  "kind": "dud.result",
  "run": {
-  "run_id": "d91565fc-7d06-42ea-a913-6102b879a8d4",
+  "run_id": "d172ef85-3c80-4ed1-a786-1d603206661e",
   "mode": "full",
-  "dud_version": "0.2.0",
+  "dud_version": "0.2.1",
   "mock": false,
   "fixture": null,
   "started_at": "2026-10-31T11:59:30.000Z",
@@ -8357,10 +8357,10 @@
    "duration_ms": 0,
    "redactions": [],
    "stderr": null,
-   "sha256": "1bf675f5262280d83b3dab9b63297faf88d8261e738e71b6a0c1c941efff52bd",
+   "sha256": "b51c23b8f60099880af34ff9bdc3bc51dcf9e77f9c9119509eb925f0aff68620",
    "bytes": 272,
    "encoding": "gzip+base64",
-   "content": "H4sIAAAAAAACE4WPywqDMBBF9/mKYda2JGmrJd/RlRvRGqs0JiGPlfjvTUK7LMIM3HM5i5mNAE6LXvwsx64PKAA55c2JsjQP1gjOBKXn5lK3WCX3ZaNP0kYAkH4D4DCx+geAq3m+EwUXZS72qjiTvR8p87D+V0jZbKIy/dhJ54wrt5RuXXQMMjO7ZbbcpqyjUpl86F04+PDaItk/3mc6DxABAAA="
+   "content": "H4sIAAAAAAACE4WPyw6DIBBF93wFmbVtgBZr/A5XboxWqKa8grAy/nuBtMvGZCa55+YsZnaEQa5m3RYxD2OAFgMj7HEhNE1Hm/ZWt5xfKbn3UCX35eKWpB1hDOQbMEyS1j/AoO3znSj4KHJxVMWRrjlTlkn/V1DZbIKy4zwI760vt5ROryYGkZnyzI65lE1UKtMWRh9OPmQ9oOMDppIGTxABAAA="
   }
  ]
 }

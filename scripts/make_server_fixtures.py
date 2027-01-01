@@ -37,7 +37,7 @@ def vectors() -> dict:
     nonce, card = "test-nonce", "ab" * 32
     seed = ch.seed_for(nonce, card)
     digests = ch.digests_ref(seed, p, 5)
-    levels = ch.merkle_levels(digests)
+    levels = ch.merkle_levels(digests, p["batch"])
     return {
         "mix32": [[x, ch.mix32(x)] for x in (0, 1, 0xDEADBEEF, 0xFFFFFFFF)],
         "h": [[[seed, 3, 7], ch.h(seed, 3, 7)], [[123, 1], ch.h(123, 1)]],
@@ -48,7 +48,7 @@ def vectors() -> dict:
         "plans": [list(ch.plan(seed, j, p)) for j in range(5)],
         "digests": digests,
         "merkle_root": levels[-1][0].hex(),
-        "proof_j3": ch.merkle_proof(levels, 3),
+        "proof_batch1": ch.merkle_proof(levels, 1),  # Batch 1 has products 2 and 3.
         "product_j3": [v for row in ch.product_ref(seed, 3, p) for v in row],
         "product_j3_b64": ch.encode_product(ch.product_ref(seed, 3, p)),
     }

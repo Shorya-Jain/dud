@@ -152,10 +152,16 @@ export async function revealChallenge(ctx: Ctx, id: string): Promise<Response> {
   const round = (JSON.parse(row.rounds_json) as Round[]).find((r) => r.gpu_index === sample.gpu_index)!;
   const root = JSON.parse(row.roots_json!)[String(sample.gpu_index)];
 
-  const digest = Number(body.digest);
-  if (!Number.isInteger(digest) || digest < 0 || digest > 0xffffffff || !Array.isArray(body.proof) ||
-      !(await verifyProof(root, sample.j, digest, body.proof, round.count)))
+  // dud 0.2.0 sent one digest for each product. It cannot pass the time limits, so tell the user to update.
+  if (!Array.isArray(body.batch_digests))
+    throw new ApiError(400, "bad_request", { detail: "This version of dud is too old. Run: pip install --upgrade dud-gpu" });
+  const digests: number[] = body.batch_digests.map(Number);
+  const batch = round.params.batch;
+  const q = Math.floor(sample.j / batch);
+  if (digests.some((d) => !Number.isInteger(d) || d < 0 || d > 0xffffffff) || !Array.isArray(body.proof) ||
+      !(await verifyProof(root, q, digests, body.proof, batch, round.count)))
     await fail(ctx, row, "the Merkle proof does not match the commit");
+  const digest = digests[sample.j - q * batch];
   const C = typeof body.product_b64 === "string" ? decodeProduct(body.product_b64, round.params) : null;
   if (!C) await fail(ctx, row, "the product has the wrong size");
   if (digestOf(round.seed, sample.j, C!, round.params) !== digest) await fail(ctx, row, "the product does not match its digest");

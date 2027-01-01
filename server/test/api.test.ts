@@ -183,6 +183,15 @@ test("challenge: wrong proof, wrong product, too slow, wrong owner, expired", as
   assert.equal(bad.status, 400);
 });
 
+test("challenge: dud 0.2.0 (one digest for each product) gets a message to update", async () => {
+  const h = new Harness();
+  const t = await h.login();
+  const r = await solveChallenge(h, t, serverFixture("a100_80gb_pcie"), { corrupt: "old_client" });
+  assert.equal(r.reveal.status, 400);
+  assert.match(r.reveal.body.message, /pip install --upgrade dud-gpu/);
+  assert.equal(h.sql("SELECT status FROM challenges")[0].status, "committed");
+});
+
 test("challenges per day are limited", async () => {
   const h = new Harness({ CHALLENGES_PER_DAY: "2" });
   const t = await h.login();

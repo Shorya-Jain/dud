@@ -83,9 +83,9 @@ def test_challenge_python_side_matches_vectors():
     p = v["params"]
     assert ch.seed_for(v["nonce"], v["card_id"]) == v["seed"]
     assert ch.digests_ref(v["seed"], p, 5) == v["digests"]
-    levels = ch.merkle_levels(v["digests"])
+    levels = ch.merkle_levels(v["digests"], p["batch"])
     assert levels[-1][0].hex() == v["merkle_root"]
-    assert ch.merkle_proof(levels, 3) == v["proof_j3"]
+    assert ch.merkle_proof(levels, 1) == v["proof_batch1"]
 
 
 def test_run_rounds_and_reveal():
@@ -95,8 +95,8 @@ def test_run_rounds_and_reveal():
     commits, state = ch.run_rounds(rounds, runners)
     assert [c["gpu_index"] for c in commits] == [0, 1]
     r = ch.reveal({"gpu_index": 1, "j": 2}, {x["gpu_index"]: x for x in rounds}, state, runners)
-    assert r["digest"] == ch.digests_ref(22, p, 3)[2]
-    assert len(r["proof"]) == 2
+    assert r["batch_digests"] == ch.digests_ref(22, p, 3)[2:3]  # Batch 1 of 2 products has only product 2.
+    assert len(r["proof"]) == 1  # 2 leaves (batches), so 1 level
     assert ch.self_test(ch.ReferenceRunner())
 
 

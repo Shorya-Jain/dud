@@ -2,9 +2,9 @@
  "schema_version": 1,
  "kind": "dud.result",
  "run": {
-  "run_id": "080206e9-8ddf-4e2b-86b8-4c41a6e33131",
+  "run_id": "4d2bd9c3-6b22-418d-ab1e-091d3b7a97ec",
   "mode": "full",
-  "dud_version": "0.2.0",
+  "dud_version": "0.2.1",
   "mock": false,
   "fixture": null,
   "started_at": "2026-10-31T18:59:30.000Z",
@@ -16134,10 +16134,10 @@
    "duration_ms": 0,
    "redactions": [],
    "stderr": null,
-   "sha256": "0dfe3786f355b726ba22113a4dcde8a8ad521e369a280813597c3f9459cad29b",
+   "sha256": "1b75b11193b4627bded1432570448b6e164f913f4a6b9785498e8fa20b2327e3",
    "bytes": 571,
    "encoding": "gzip+base64",
-   "content": "H4sIAAAAAAACE72STQ7CIBCF95yCzLoawP6YnsOVxjS0pbWxtQToqundBaQxmhhdmbDgvfnyhpkwIwxNd+v0RdQFN5BjYIRlG0LtOdAsZzQnZJvF6REiy7Zy0haaEcZAwgVD2dB0FRiGsbpaZdQknLFEnmnk/htyKYfPCAoY0L+3RZ6EfuR1IZQalV+B94buNhnhNE2clkyu65G88+DJ5YT0WrsV0+ih2lI6gCXbXXCkEKrgVSW0KzS81yJUtKqsQ57Pfkkkb4nxz4l0nfIcptSGK/PlM7AjoOUOKiC4+DsCAAA="
+   "content": "H4sIAAAAAAACE72STQrCMBCF9zlFmHUtmf6o9ByuFClpm2qxtSFJV+LdTWKKKEhdCVnkvfl4kxlyIxTa7trps2hKbqCgkLBks2Jozw63Rbou8jxGzPYQWfYkJ22hG6EUWLhQqFpcz4LCMNYXq4yahDPukWdauV1CztXwHSEBA/x7W+JJ6EfelEKpUfkVeG/orpMRTmPutEzkvB7JOw8eXE5Ib7RbMUZPdaqkA5I8ToMjhVAlr2uhXaHlvRaholVtHfZ69lsi+0jMfk7EecpjmFIbrszCZ2B7IPcHAJc1CTsCAAA="
   }
  ]
 }

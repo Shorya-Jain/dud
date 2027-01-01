@@ -6,8 +6,8 @@
   "pool": 8,
   "batch": 512,
   "target_seconds": 30,
-  "assumed_efficiency": 0.3,
-  "min_efficiency": 0.05,
+  "assumed_efficiency": 0.02,
+  "min_efficiency": 0.004,
   "network_allowance_seconds": 60,
   "samples_per_gpu": 4
  },

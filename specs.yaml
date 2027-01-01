@@ -35,10 +35,16 @@ challenge:
   pool: 8                # Number of A and of B matrices in the pool.
   batch: 512             # Products in one GPU call. All products in a batch use the same B.
   target_seconds: 30     # Planned time at assumed_efficiency.
-  assumed_efficiency: 0.3  # Small products do not reach the datasheet rate.
+  # The "efficiency" values include the digest of each product, not only the matrix math.
+  # The digest reads all m x n values of each product many times, so the GPU memory limits
+  # the speed. First real run (H100 SXM, 1 Jan 2027): 132.7 million products took 535 s,
+  # about 0.017 of the FP16 datasheet rate (Merkle tree included). 0.02 gives about
+  # 8.9 million products for an H100, about 30 s.
+  assumed_efficiency: 0.02
   # Slower than this fraction of the datasheet FP16 rate = too slow for the claimed model.
-  # CALIBRATE with a real run, then raise it to make faking harder. 0.05 is deliberately wide.
-  min_efficiency: 0.05
+  # CALIBRATE with a real run, then raise it to make faking harder. 0.004 is deliberately wide
+  # (5 times slower than assumed_efficiency; with network_allowance_seconds, 210 s for an H100).
+  min_efficiency: 0.004
   network_allowance_seconds: 60
   samples_per_gpu: 4     # Products that the server checks for each GPU. One request each.
 

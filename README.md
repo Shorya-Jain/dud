@@ -4,7 +4,7 @@ dud checks the health of a rented NVIDIA data center GPU.
 It reads the identity and the history of each GPU on a node, and writes a result file and a report.
 A full test also goes into a shared registry, card by card, like a vehicle history report for GPUs.
 
-This is version 0.2.0.
+This is version 0.2.1.
 It has the quick test, the full test with DCGM, performance tests and a load test, verdicts, login and the registry.
 
 ## Status

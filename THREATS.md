@@ -22,7 +22,7 @@ The settings are in `server/wrangler.toml` and `specs.yaml`.
 - At the start of `dud full`, the registry gives a challenge with a single-use nonce. The nonce expires after 3 hours (`CHALLENGE_TTL_HOURS`).
 - The challenge is GPU work: many matrix products in FP16 on tensor cores. The nonce and the card ID set the input values. Thus nobody can do the work before the challenge starts.
 - The inputs are -1, 0 and 1, so each result is an exact integer. The server can check a result exactly.
-- The client sends a Merkle root of a digest for every product. Then the server picks products at random. The client must send each picked product with a Merkle proof. The server checks each product with a Freivalds test and checks its digest (`challenge.ts`, `chalmath.ts`).
+- The client sends a Merkle root over the digests of all products (one leaf for each batch of products). Then the server picks products at random. The client must send each picked product with the digests of its batch and a Merkle proof. The server checks each product with a Freivalds test and checks its digest (`challenge.ts`, `chalmath.ts`).
 - The server clock measures the time from the challenge to the commit. The time must be inside limits for the claimed GPU model (`specs.yaml`, `challenge`):
   - Faster than the datasheet FP16 rate allows: rejected ("too fast").
   - Slower than `min_efficiency` of that rate: rejected ("too slow").
@@ -33,7 +33,7 @@ The settings are in `server/wrangler.toml` and `specs.yaml`.
 
 - Software cannot prove which physical GPU did the work. A person can do the challenge on a real GPU of similar speed, and send readings that they made up for other card IDs.
 - A consumer GPU with a similar FP16 rate (for example an RTX 4090 for an A100) can be inside the time limits.
-- The time limits are not calibrated yet. `min_efficiency` is a first estimate. Calibrate it with real runs before launch.
+- The time limits are not calibrated yet. The values come from one failed real run (H100, 1 Jan 2027). The digest step depends on GPU memory speed more than on math speed, so a slower GPU that claims a faster model can pass. Calibrate with real runs before launch.
 - A client that skips a fraction f of the products passes the spot checks with probability (1 - f)^s, where s is `samples_per_gpu` (2). This saves only the fraction f of the time, and the result must still be inside the time limit.
 - A future fix is GPU attestation (H100 and later, confidential computing mode). The `attestation` field is in the schema for it.
 

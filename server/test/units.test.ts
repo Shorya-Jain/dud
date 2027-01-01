@@ -26,11 +26,15 @@ test("challenge math matches Python", async () => {
   assert.deepEqual(Array.from(C), V.product_j3);
   assert.deepEqual(Array.from(cm.decodeProduct(V.product_j3_b64, V.params)!), V.product_j3);
   for (let j = 0; j < 5; j++) assert.equal(cm.digestOf(V.seed, j, cm.productRef(V.seed, j, V.params), V.params), V.digests[j]);
-  const { root } = await cm.merkleRoot(V.digests);
+  const b = V.params.batch;
+  const { root } = await cm.merkleRoot(V.digests, b);
   assert.equal(root, V.merkle_root);
-  assert.ok(await cm.verifyProof(V.merkle_root, 3, V.digests[3], V.proof_j3, 5));
-  assert.ok(!(await cm.verifyProof(V.merkle_root, 3, V.digests[3] + 1, V.proof_j3, 5)));
-  assert.ok(!(await cm.verifyProof(V.merkle_root, 2, V.digests[3], V.proof_j3, 5)));
+  const batch1 = V.digests.slice(2, 4); // Batch 1 has products 2 and 3.
+  assert.ok(await cm.verifyProof(V.merkle_root, 1, batch1, V.proof_batch1, b, 5));
+  assert.ok(!(await cm.verifyProof(V.merkle_root, 1, [batch1[0], batch1[1] + 1], V.proof_batch1, b, 5)));
+  assert.ok(!(await cm.verifyProof(V.merkle_root, 0, batch1, V.proof_batch1, b, 5)));
+  assert.ok(!(await cm.verifyProof(V.merkle_root, 1, batch1.slice(0, 1), V.proof_batch1, b, 5)));
+  assert.equal(cm.batchSize(2, b, 5), 1); // The last batch has 1 product.
 });
 
 test("Freivalds accepts the true product and rejects a changed one", () => {

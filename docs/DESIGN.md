@@ -69,10 +69,10 @@ Code: `src/dud/challenge.py` (client, PyTorch and a pure-Python reference) and `
    - `q = j // batch`, so one GPU call does `batch` products with one B.
    - FP16 tensor cores with FP32 accumulation give exact integers. |C| stays far below 2048.
 5. `digest_j = Σ mix32((C_j[i,c] + 32768) XOR key[i,c] XOR salt_j) mod 2^32`. The function is not linear, so the client must have every entry of C_j.
-6. The client builds a Merkle tree over the digests and sends the roots. The server notes the time since step 1 and checks it against the model limits:
+6. The client builds a Merkle tree over the batches of digests (one leaf for each batch of `batch` products) and sends the roots. The server notes the time since step 1 and checks it against the model limits:
    - Minimum: `count × 2mnk / FP16 rate`. Faster is impossible.
    - Maximum: the same at `min_efficiency`, plus `network_allowance_seconds`.
-7. The server picks `samples_per_gpu` products at random. For each one, the client sends C_j, digest_j and a Merkle proof. The server checks three things:
+7. The server picks `samples_per_gpu` products at random. For each one, the client sends C_j, the digests of its batch and a Merkle proof for the batch. The server checks three things:
    - The proof matches the root.
    - The digest matches C_j.
    - C_j is correct (Freivalds test: `C·r = A'·(B·r)` for a random r with 16-bit entries, exact in float64).
@@ -84,8 +84,13 @@ Random BF16 values also make exact checks on the server hard.
 The Merkle commit over all digests, and exact integer products, close both problems.
 
 Size: m = n = 128, k = 2048, batch = 512 (`specs.yaml`). Small products keep the server check of one product under 1 ms of CPU, so the registry can run on the Workers free plan.
-The GPU does many products (approximately 42,000 on an A100) in large batches.
-`min_efficiency` is 0.05 until calibration. This limit is wide: a fast consumer GPU can also pass the time check.
+The GPU does many products (approximately 8.8 million on an H100, 2.8 million on an A100) in large batches.
+
+First real run (H100 SXM, 1 Jan 2027): with `assumed_efficiency` 0.3, the H100 got 132.7 million products and took 535 s (limit 240 s).
+The matrix math is a small part of the time. The digest reads each product many times, so the GPU memory speed limits it.
+A Merkle leaf for each product also cost more than 100 s of CPU. Now there is one leaf for each batch, `assumed_efficiency` is 0.02 and `min_efficiency` is 0.004 (210 s for an H100).
+Because memory speed limits the digest, the time check is a weak check of the GPU model. A later design must make the matrix math the largest part of the time.
+`min_efficiency` is wide until calibration: a fast consumer GPU can also pass the time check.
 
 To calibrate: run real full tests on each model and record `server_elapsed_ms`. Then set `min_efficiency` (and `assumed_efficiency`) in `specs.yaml` so that honest runs pass with a margin and slower GPUs fail.
 
@@ -224,4 +229,4 @@ Not checked yet:
 
 - Product names in `gpumodels.py` (and `server/src/models.ts`) for H200 and H100 NVL.
 - The other values with `verify: true` in `specs.yaml`.
-- The challenge time limits (`min_efficiency`). The challenge has not run on a real GPU.
+- The challenge time limits (`min_efficiency`, `assumed_efficiency`). The first real run failed (too slow). The values now come from that run, but no challenge has passed on a real GPU yet.

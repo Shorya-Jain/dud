@@ -2,9 +2,9 @@
  "schema_version": 1,
  "kind": "dud.result",
  "run": {
-  "run_id": "48cb6567-5dc0-4629-a973-1d5494f88a5e",
+  "run_id": "6efd68c7-466a-4a8a-adff-a2564739f1d6",
   "mode": "full",
-  "dud_version": "0.2.0",
+  "dud_version": "0.2.1",
   "mock": false,
   "fixture": null,
   "started_at": "2026-10-31T11:59:30.000Z",
@@ -64950,10 +64950,10 @@
    "duration_ms": 0,
    "redactions": [],
    "stderr": null,
-   "sha256": "f83da9750dbca040bca0081b33035cff8704601f4a8979f1b8d9da041bea972f",
+   "sha256": "45bc93973204850272bef6eea549100491daac1a59967ab30d34ef78b8adb47a",
    "bytes": 5713,
    "encoding": "gzip+base64",
-   "content": "H4sIAAAAAAACE8WYz46bQAzG7zwFmnOK5r8hz9HTVlVEErIbtdkgIKfVvnuBElXFbGvlq4qUQ2awfvbMfNhm3pJUnc6v5/alOu7KTm1TZbWlT9r0v8+GttZstc5Ihye16W2f61vbG70laar09CdV+5OJ90GqLtfDt37UNbdqmHjfjDanOv+bycv+8rFJMpkps45bu45bt45bv47bsI7buI5b+u9uk9FSfb+Wx13VNNdmfJnHucv59dZVw9iEYVzb+v6i1+V5NPwycCb6sR2Shdn8HD3v68HAkc3uU3VVNbvycKjadopietA2h35C/wr7N6LlRIcR3YwYA0r0c2LMNEYMPEZwH+OcWGQBIxI/GcKIek4spKs2QvXkGiU6TnQYca4eiiiRqcdlBUZk6qEsYsS5enKLEjXfR+Gq7QfEeTaL4mxmherpFU4YkanHZzlGnKuHdOYxYuREcNXETyZiRM2JwvzohOrpT6bAiPbhTOGE6snhVTP15CgxPtwBOHnl8hiRqSeXKtxLc4+4p/DyWggSWSflpSfjpeoppO+MF6onN9L86KXqCWiMrHKRVI9BqJ7+rANGtDw/gjE6ns0MRlyohRojLvQ9hBEXKleOEfXDtTBKK5eT7mOUqidkFiM6XrkIIy58xYExBl5nQCLrmuGTWeiahftIUvUElMj6HoMSFyqXwYiPf8XRP78DIGkttFL10P3G6Ot0Y9R2ZdP98Yo4FuZJJe8/ACuMM1lRFgAA"
+   "content": "H4sIAAAAAAACE8WYz46bMBDG7zwF8jm1/N8mz9HTVlVEErIbtdkgIKfVvnuBElVl2HaUrypSDrEZ/WZsf8wMfstycTq/ntuX6rgrO7HNhVEmflK6/33WaWvD1nupon4Sm972ub61vdFbludCTX9ysT/pcB/k4nI9fOtHXXOrhon3zWhzqtPfTF72l49NsslM6HXcmnXc2nXcunXc+nXchnXcxv/uNhstxfdredxVTXNtxpd5nLucX29dNYy1H8a1qe8vel2eR8MvA2eiH9shWejNz9Hzvh4MbDTyPlVXVbMrD4eqbacopgdtc+gn1K+wfyMaSrQY0c6IwaNENycGqTCipzGC+xjmxEJ6jBjpyUSMqObEgrtqzVRPUijRUqLFiHP1xIASiXqsLDAiUU+UASPO1ZMMSlR0H5mrNh8Q59kssLOZYaqnV3jEiEQ9TiaMOFdPVNJhxECJ4KojPZmAERUlMvOjZaqnP5kCI5qHM4VlqifBqybqSSgxPNwBWH7lchiRqCdxFe64uYfdUzh+LQSJpJNy3JNxXPUU3HfGMdWTNDc/Oq56PBojqVyRq0fPVE9/1h4jGpofwRgtzWYaIy7UQoURF/qeiBEXKlfCiOrhWhi4lcty9zFw1eOlwYiWVq6IERe+4sAYPa0zIJF0zfDJLHTNzH2MXPV4lEj6Ho0SFyqXxoiPf8XFf34HELm10HDVE+83Rl+nG6O2K5vuz1fEPj6J7P0HQDtS01EWAAA="
   }
  ]
 }

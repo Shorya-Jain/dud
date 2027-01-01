@@ -8,8 +8,9 @@ Summary:
 - Product j: C_j = (A[a_j] * t_j) @ B[b_q], with q = j // batch. A and B come
   from a pool. Entries are -1, 0 or 1, so every result is an exact integer.
 - digest_j = sum over (i, c) of mix32((C_j[i,c] + 32768) ^ idx_key[i,c] ^ salt_j), mod 2^32.
-- The client sends a Merkle root of all digests. The server then picks
-  products. The client sends each picked C_j, its digest and a Merkle proof.
+- The client sends a Merkle root over the batches of digests (one leaf for each
+  batch of p["batch"] products). The server then picks products. The client sends
+  each picked C_j, the digests of its batch and a Merkle proof for the batch.
   The server checks C_j with a Freivalds test and checks the digest.
 """
 from __future__ import annotations
@@ -87,21 +88,28 @@ def digests_ref(seed: int, p: dict, count: int) -> list:
     return [digest_of(seed, j, product_ref(seed, j, p), p) for j in range(count)]
 
 
-# --- Merkle tree over digests ------------------------------------------------
+# --- Merkle tree over batches of digests ------------------------------------
+# One leaf for each batch. A leaf for each product made the tree too slow on the CPU:
+# an H100 gets more than 100 million products (first real run, 1 Jan 2027).
 
 def _sha(*parts: bytes) -> bytes:
     return hashlib.sha256(b"".join(parts)).digest()
 
 
-def leaf(j: int, d: int) -> bytes:
-    return _sha(b"L", struct.pack(">II", j, d))
+def batch_leaf(q: int, digests: list) -> bytes:
+    """Leaf for batch q: the digests of products q*batch .. q*batch + len - 1."""
+    return _sha(b"B", struct.pack(f">I{len(digests)}I", q, *digests))
 
 
 EMPTY = _sha(b"E")
 
 
-def merkle_levels(digests: list) -> list:
-    level = [leaf(j, d) for j, d in enumerate(digests)]
+def batch_of(digests: list, q: int, batch: int) -> list:
+    return digests[q * batch:(q + 1) * batch]
+
+
+def merkle_levels(digests: list, batch: int) -> list:
+    level = [batch_leaf(q, batch_of(digests, q, batch)) for q in range((len(digests) + batch - 1) // batch)]
     size = 1
     while size < len(level):
         size *= 2
@@ -113,11 +121,12 @@ def merkle_levels(digests: list) -> list:
     return levels
 
 
-def merkle_proof(levels: list, j: int) -> list:
+def merkle_proof(levels: list, q: int) -> list:
+    """Proof for the leaf of batch q."""
     proof = []
     for level in levels[:-1]:
-        proof.append(level[j ^ 1].hex())
-        j //= 2
+        proof.append(level[q ^ 1].hex())
+        q //= 2
     return proof
 
 
@@ -244,7 +253,7 @@ def run_rounds(rounds: list, runners: dict) -> tuple[list, dict]:
         raise errors[0]
     commits, state = [], {"elapsed_s": round(time.monotonic() - t0, 3), "levels": {}}
     for r in rounds:
-        levels = merkle_levels(results[r["gpu_index"]])
+        levels = merkle_levels(results[r["gpu_index"]], r["params"]["batch"])
         state["levels"][r["gpu_index"]] = (results[r["gpu_index"]], levels)
         commits.append({"gpu_index": r["gpu_index"], "merkle_root": levels[-1][0].hex()})
     return commits, state
@@ -256,5 +265,6 @@ def reveal(sample: dict, rounds: dict, state: dict, runners: dict) -> dict:
     r = rounds[g]
     digests, levels = state["levels"][g]
     C = runners[g].product(r["seed"], j, r["params"])
-    return {"gpu_index": g, "j": j, "digest": digests[j], "proof": merkle_proof(levels, j),
-            "product_b64": encode_product(C)}
+    q = j // r["params"]["batch"]
+    return {"gpu_index": g, "j": j, "batch_digests": batch_of(digests, q, r["params"]["batch"]),
+            "proof": merkle_proof(levels, q), "product_b64": encode_product(C)}

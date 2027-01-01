@@ -84,7 +84,7 @@ export function freivalds(seed: number, j: number, C: Int16Array, p: ChallengePa
   return true;
 }
 
-// --- Merkle tree over digests -------------------------------------------------
+// --- Merkle tree over batches of digests (one leaf for each batch) -------------
 
 function u32be(x: number): Uint8Array {
   return new Uint8Array([(x >>> 24) & 255, (x >>> 16) & 255, (x >>> 8) & 255, x & 255]);
@@ -100,23 +100,30 @@ function concat(...parts: Uint8Array[]): Uint8Array {
   return out;
 }
 
-const L = new Uint8Array([0x4c]);
+const B = new Uint8Array([0x42]);
 const N = new Uint8Array([0x4e]);
 
-export async function leafHash(j: number, digest: number): Promise<Uint8Array> {
-  return sha256(concat(L, u32be(j), u32be(digest)));
+// Leaf for batch q: the digests of products q*batch .. q*batch + length - 1.
+export async function batchLeafHash(q: number, digests: number[]): Promise<Uint8Array> {
+  return sha256(concat(B, u32be(q), ...digests.map(u32be)));
 }
 
-export async function verifyProof(root: string, j: number, digest: number, proof: string[], count: number): Promise<boolean> {
+// The number of products in batch q.
+export function batchSize(q: number, batch: number, count: number): number {
+  return Math.max(0, Math.min(batch, count - q * batch));
+}
+
+export async function verifyProof(root: string, q: number, digests: number[], proof: string[], batch: number, count: number): Promise<boolean> {
+  const leaves = Math.ceil(count / batch);
   let size = 1;
   let depth = 0;
-  while (size < count) {
+  while (size < leaves) {
     size *= 2;
     depth++;
   }
-  if (proof.length !== depth || j < 0 || j >= count) return false;
-  let node = await leafHash(j, digest);
-  let idx = j;
+  if (proof.length !== depth || q < 0 || q >= leaves || digests.length !== batchSize(q, batch, count)) return false;
+  let node = await batchLeafHash(q, digests);
+  let idx = q;
   for (const sib of proof) {
     if (!/^[0-9a-f]{64}$/.test(sib)) return false;
     const s = fromHex(sib);
@@ -127,9 +134,9 @@ export async function verifyProof(root: string, j: number, digest: number, proof
 }
 
 // For tests and the dev client: the full tree.
-export async function merkleRoot(digests: number[]): Promise<{ root: string; levels: Uint8Array[][] }> {
+export async function merkleRoot(digests: number[], batch: number): Promise<{ root: string; levels: Uint8Array[][] }> {
   let level: Uint8Array[] = [];
-  for (let j = 0; j < digests.length; j++) level.push(await leafHash(j, digests[j]));
+  for (let q = 0; q * batch < digests.length; q++) level.push(await batchLeafHash(q, digests.slice(q * batch, (q + 1) * batch)));
   let size = 1;
   while (size < level.length) size *= 2;
   const empty = await sha256(new Uint8Array([0x45]));

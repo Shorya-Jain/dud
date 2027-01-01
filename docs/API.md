@@ -67,7 +67,9 @@ Answer: `{status: "committed", elapsed_ms, samples: [{gpu_index, j}], reveal_dea
 ### `POST /v1/challenges/{id}/reveal`
 
 One request for each sample:
-`{"gpu_index": 0, "j": 12345, "digest": 4011223344, "proof": ["<64 hex>", ...], "product_b64": "<m*n int16, little-endian, base64>"}`.
+`{"gpu_index": 0, "j": 12345, "batch_digests": [4011223344, ...], "proof": ["<64 hex>", ...], "product_b64": "<m*n int16, little-endian, base64>"}`.
+
+`batch_digests` are the digests of all products in the batch of j (products `q*batch` to `q*batch + batch - 1`, with `q = j // batch`; the last batch can be smaller). `proof` is the Merkle proof for leaf q. dud 0.2.0 sent `digest` in place of `batch_digests`. The registry answers 400 and tells the user to update dud.
 
 Answer: `{status: "committed" | "verified", remaining}`.
 

@@ -68,7 +68,7 @@ Do not use the words in the "Do not use" column.
 | quarantine | An admin action that stops an account: no access, and its readings are not shown. | ban, suspend |
 | admin | The owner of the registry. | moderator, operator |
 | digest | A 32-bit number that the client makes from one challenge product. | checksum |
-| Merkle root | One hash that represents all digests of one GPU in a challenge. | tree hash |
+| Merkle root | One hash that represents all digests of one GPU in a challenge. Each leaf of the tree is one batch of digests. | tree hash |
 | transparency log | The append-only list of changes to the registry data that lookups show. | audit trail, ledger, blockchain |
 | log entry | One change in the transparency log: a reading that became visible, or an account status change. | log record, log line |
 | head | The chain value of the transparency log at the start of one UTC day. The registry publishes it. | checkpoint, root hash |

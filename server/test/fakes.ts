@@ -141,7 +141,7 @@ export function gpusOf(doc: any) {
 }
 
 // The honest client: compute every digest, commit, reveal the picked products.
-export async function solveChallenge(h: Harness, token: string, doc: any, opts: { commitAfterMs?: number; corrupt?: "proof" | "product" } = {}) {
+export async function solveChallenge(h: Harness, token: string, doc: any, opts: { commitAfterMs?: number; corrupt?: "proof" | "product" | "old_client" } = {}) {
   const created = await h.call("POST", "/v1/challenges", { gpus: gpusOf(doc) }, token);
   if (created.status !== 200) return { created };
   const c = created.body;
@@ -149,7 +149,7 @@ export async function solveChallenge(h: Harness, token: string, doc: any, opts: 
   for (const r of c.rounds) {
     const digests = [];
     for (let j = 0; j < r.count; j++) digests.push(digestOf(r.seed, j, productRef(r.seed, j, r.params), r.params));
-    const { root, levels } = await merkleRoot(digests);
+    const { root, levels } = await merkleRoot(digests, r.params.batch);
     trees[r.gpu_index] = { digests, levels, root };
   }
   h.t += opts.commitAfterMs ?? 5000;
@@ -162,10 +162,15 @@ export async function solveChallenge(h: Harness, token: string, doc: any, opts: 
     const product = productRef(r.seed, s.j, r.params);
     if (opts.corrupt === "product") product[0] += 1;
     const bytes = new Uint8Array(product.buffer.slice(0));
-    const proof = proofFor(trees[s.gpu_index].levels, s.j);
+    const batch = r.params.batch;
+    const q = Math.floor(s.j / batch);
+    const proof = proofFor(trees[s.gpu_index].levels, q);
     if (opts.corrupt === "proof") proof[0] = "0".repeat(64);
+    const batch_digests = trees[s.gpu_index].digests.slice(q * batch, (q + 1) * batch);
     last = await h.call("POST", `/v1/challenges/${c.challenge_id}/reveal`,
-      { gpu_index: s.gpu_index, j: s.j, digest: trees[s.gpu_index].digests[s.j], proof, product_b64: b64encode(bytes) }, token);
+      opts.corrupt === "old_client"
+        ? { gpu_index: s.gpu_index, j: s.j, digest: trees[s.gpu_index].digests[s.j], proof, product_b64: b64encode(bytes) }
+        : { gpu_index: s.gpu_index, j: s.j, batch_digests, proof, product_b64: b64encode(bytes) }, token);
     if (last.status !== 200) break;
   }
   return { created, commit, reveal: last, challenge: { challenge_id: c.challenge_id, nonce: c.nonce } };
